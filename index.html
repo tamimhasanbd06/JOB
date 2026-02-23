@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <title>Job Application Tracker</title>
+
+    <style>
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="bg-cyan-100">
+
+    <!-- HEADER -->
+    <header class="max-w-[1110px] mx-auto px-4">
+        <h1 class="text-3xl md:text-4xl font-bold mt-10 mb-6">
+            Job Application Tracker
+        </h1>
+
+        <div class="flex flex-col md:flex-row gap-5">
+            <div class="flex-1 p-6 bg-blue-200 rounded-2xl">
+                <p class="font-bold text-lg">Total</p>
+                <h2 id="totalCount" class="text-3xl font-bold">0</h2>
+            </div>
+
+            <div class="flex-1 p-6 bg-blue-200 rounded-2xl">
+                <p class="font-bold text-lg">Interview</p>
+                <h2 id="interviewCount" class="text-3xl font-bold text-amber-700">0</h2>
+            </div>
+
+            <div class="flex-1 p-6 bg-blue-200 rounded-2xl">
+                <p class="font-bold text-lg">Rejected</p>
+                <h2 id="rejectedCount" class="text-3xl font-bold text-red-700">0</h2>
+            </div>
+        </div>
+    </header>
+
+    <section class="my-10 flex justify-between max-w-[1110px] mx-auto px-4">
+        <h2 class="font-bold text-xl">Available Jobs</h2>
+        <div class="flex gap-1 items-center">
+            <p class="font-bold">
+                <span id="count">0</span> <!-- count আগে -->
+            </p>
+            <p class="font-bold text-gray-600">
+                <span id="ofCount"></span> <!-- ofCount পরে -->
+                Jobs
+            </p>
+        </div>
+    </section>
+
+
+    <!-- FILTER -->
+    <section class="max-w-[1110px] mx-auto px-4 mt-12 mb-10">
+        <div class="flex gap-4">
+            <button id="btnAll" class="filterBtn px-8 py-3 bg-blue-600 text-white font-bold rounded-2xl">All</button>
+            <button id="btnInterview" class="filterBtn px-8 py-3 bg-cyan-500 font-bold rounded-2xl">Interview</button>
+            <button id="btnRejected" class="filterBtn px-8 py-3 bg-cyan-500 font-bold rounded-2xl">Rejected</button>
+        </div>
+    </section>
+
+
+
+    <!-- JOB LIST -->
+    <main id="jobList" class="max-w-[1110px] mx-auto px-4 space-y-8 mb-20">
+
+
+
+
+
+        <!-- Job Card 1 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">WebFlow Agency</h3>
+                    <p class="text-gray-700 my-1">Web Designer & Developer</p>
+                    <p class="my-3 text-gray-700">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Create stunning web experiences for high-profile clients. Must have portfolio and experience
+                with modern web design trends.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 2 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">TechNova Solutions</h3>
+                    <p class="text-gray-700 my-1">Frontend Engineer</p>
+                    <p class="my-3 text-gray-700">New York, NY • Full-time • $90,000 - $130,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Work on responsive web applications using React and modern JS frameworks. Strong CSS and
+                HTML skills required.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 3 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">CloudSync Inc.</h3>
+                    <p class="text-gray-700 my-1">Backend Developer</p>
+                    <p class="my-3 text-gray-700">Seattle, WA • Full-time • $95,000 - $140,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Build and maintain scalable APIs, work with Node.js and databases. Cloud experience
+                preferred.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 4 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">PixelCraft Studio</h3>
+                    <p class="text-gray-700 my-1">UI/UX Designer</p>
+                    <p class="my-3 text-gray-700">Austin, TX • Part-time • $70,000 - $100,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Design intuitive user interfaces and enhance user experiences for web and mobile apps.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 5 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">NextGen AI</h3>
+                    <p class="text-gray-700 my-1">Machine Learning Engineer</p>
+                    <p class="my-3 text-gray-700">Boston, MA • Full-time • $120,000 - $160,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Develop ML models, analyze data, and integrate AI solutions into existing products.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 6 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">EcoSoft Systems</h3>
+                    <p class="text-gray-700 my-1">Full Stack Developer</p>
+                    <p class="my-3 text-gray-700">San Francisco, CA • Full-time • $100,000 - $150,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Work on end-to-end web development using React, Node.js, and cloud technologies.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 7 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">GreenLeaf Tech</h3>
+                    <p class="text-gray-700 my-1">Software Engineer</p>
+                    <p class="my-3 text-gray-700">Chicago, IL • Full-time • $85,000 - $125,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Develop software solutions and maintain system architecture for web-based applications.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 8 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">ByteWave Solutions</h3>
+                    <p class="text-gray-700 my-1">DevOps Engineer</p>
+                    <p class="my-3 text-gray-700">Denver, CO • Full-time • $95,000 - $135,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Manage CI/CD pipelines, cloud infrastructure, and system deployments efficiently.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 9 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">InnoTech Labs</h3>
+                    <p class="text-gray-700 my-1">Data Analyst</p>
+                    <p class="my-3 text-gray-700">Atlanta, GA • Full-time • $75,000 - $110,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Analyze data trends, prepare reports, and help teams make data-driven decisions.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+        <!-- Job Card 10 -->
+        <section class="jobCard bg-blue-200 p-8 rounded-3xl" data-status="none">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">NovaCore Tech</h3>
+                    <p class="text-gray-700 my-1">Mobile App Developer</p>
+                    <p class="my-3 text-gray-700">Miami, FL • Full-time • $90,000 - $130,000</p>
+                </div>
+                <i class="btnDelete fa-solid fa-trash-can cursor-pointer"></i>
+            </div>
+
+            <button class="jobStatus hidden px-4 py-2 bg-blue-900 text-white font-bold rounded-xl my-4">
+                Not Applied
+            </button>
+
+            <p class="my-3">Develop native and cross-platform mobile applications with modern frameworks.</p>
+
+            <div class="flex gap-4">
+                <button
+                    class="btnCardInterview text-amber-700 font-bold border-2 border-amber-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Interview
+                </button>
+
+                <button
+                    class="btnCardRejected text-red-600 font-bold border-2 border-red-600 px-4 py-2 rounded-lg cursor-pointer">
+                    Rejected
+                </button>
+            </div>
+        </section>
+
+
+
+
+
+    </main>
+
+    <!-- EMPTY STATE -->
+    <section id="emptyState" class="max-w-[1110px] mx-auto px-4 mb-40 hidden">
+        <div class="bg-gray-100 rounded-3xl h-[260px] flex items-center justify-center">
+            <div class="text-center">
+                <img src="./jobs.png" class="w-20 mx-auto mb-6" />
+                <h3 class="text-xl font-semibold text-gray-800">
+                    No jobs available
+                </h3>
+                <p class="text-sm text-gray-500 mt-2">
+                    Check back soon for new job opportunities.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script src="./index.js"></script>
+</body>
+
+</html>
